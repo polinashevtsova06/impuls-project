@@ -6,3 +6,7 @@
 3. Интерактивное расписание тренировок.
 4. Корзина занятий и онлайн-запись.
 5. Личный кабинет клиента с историей и отменой записей.
+
+## Выбранный стек технологий:
+- Backend: Python, Django, Django REST Framework, JWT, SQLite.
+- Frontend и Mobile: React (Vite), React Native (Expo).
