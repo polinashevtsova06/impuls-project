@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Регистрация — {{ block.super }}{% endblock %}
+
+{% block topbar_user %}<span></span>{% endblock %}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+  <div class="container auth">
+    <a class="back-link" href="{% url 'catalog:home' %}">Вернуться на главную страницу</a>
+
+    <div class="auth__box">
+      <h1 class="auth__title">Регистрация</h1>
+
+      <form method="post">
+        {% csrf_token %}
+
+        {% for error in form.non_field_errors %}
+          <p class="form-error">{{ error }}</p>
+        {% endfor %}
+
+        {% for field in form %}
+          <div class="auth__field">
+            {{ field }}
+            {% for error in field.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+          </div>
+        {% endfor %}
+
+        <p class="muted">Пароль: не короче 8 символов, не только цифры и не слишком простой.</p>
+
+        <button class="btn auth__btn" type="submit">Создать кабинет</button>
+      </form>
+
+      <a class="auth__link" href="{% url 'accounts:login' %}">Уже есть личный кабинет</a>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,1050 @@
+/* ============ Шрифты ============ */
+@font-face {
+  font-family: "Gotham Pro";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/GothamPro-Regular.woff2") format("woff2"),
+       url("../fonts/GothamPro-Regular.woff") format("woff"),
+       url("../fonts/GothamPro-Regular.ttf") format("truetype"),
+       url("../fonts/GothamPro-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: "Gotham Pro";
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/GothamPro-Medium.woff2") format("woff2"),
+       url("../fonts/GothamPro-Medium.woff") format("woff"),
+       url("../fonts/GothamPro-Medium.ttf") format("truetype"),
+       url("../fonts/GothamPro-Medium.otf") format("opentype");
+}
+@font-face {
+  font-family: "Gotham Pro";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/GothamPro-Bold.woff2") format("woff2"),
+       url("../fonts/GothamPro-Bold.woff") format("woff"),
+       url("../fonts/GothamPro-Bold.ttf") format("truetype"),
+       url("../fonts/GothamPro-Bold.otf") format("opentype");
+}
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MontserratAlternates-Regular.woff2") format("woff2"),
+       url("../fonts/MontserratAlternates-Regular.woff") format("woff"),
+       url("../fonts/MontserratAlternates-Regular.ttf") format("truetype"),
+       url("../fonts/MontserratAlternates-Regular.otf") format("opentype");
+}
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+  src: url("../fonts/MontserratAlternates-Bold.woff2") format("woff2"),
+       url("../fonts/MontserratAlternates-Bold.woff") format("woff"),
+       url("../fonts/MontserratAlternates-Bold.ttf") format("truetype"),
+       url("../fonts/MontserratAlternates-Bold.otf") format("opentype");
+}
+@font-face {
+  font-family: "Montserrat Alternates";
+  font-weight: 700;
+  font-style: italic;
+  font-display: swap;
+  src: url("../fonts/MontserratAlternates-BoldItalic.woff2") format("woff2"),
+       url("../fonts/MontserratAlternates-BoldItalic.woff") format("woff"),
+       url("../fonts/MontserratAlternates-BoldItalic.ttf") format("truetype"),
+       url("../fonts/MontserratAlternates-BoldItalic.otf") format("opentype");
+}
+
+/* ============ Переменные: цвета и шрифты ============ */
+:root {
+  --orange: #FFA500;
+  --dark: #212121;
+  --bg: #EEEEEE;
+  --white: #FFFFFF;
+  --muted: #8a8a8a;
+
+  --font-text: "Gotham Pro", "Montserrat", Arial, sans-serif;
+  --font-title: "Montserrat Alternates", "Montserrat", Arial, sans-serif;
+}
+
+/* ============ Основа ============ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--dark);
+  font-family: var(--font-text);
+  font-size: 18px;
+  line-height: 1.4;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+}
+
+.container {
+  width: min(1240px, 100% - 48px);
+  margin-inline: auto;
+}
+
+.section-title {
+  margin: 0 0 48px;
+  text-align: center;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(26px, 3vw, 40px);
+  color: var(--orange);
+}
+
+/* ============ Кнопки ============ */
+.btn {
+  display: inline-block;
+  padding: 14px 40px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-text);
+  font-size: 18px;
+  text-align: center;
+  cursor: pointer;
+}
+
+.btn:hover {
+  filter: brightness(1.08);
+}
+
+.btn--wide {
+  display: block;
+  width: 100%;
+}
+
+.btn--small {
+  padding: 12px 28px;
+  font-size: 16px;
+}
+
+/* ============ Верхняя полоса ============ */
+.topbar {
+  background: var(--dark);
+  color: var(--white);
+}
+
+.topbar__inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  min-height: 46px;
+  font-size: 18px;
+}
+
+.topbar__inner > :last-child {
+  justify-self: end;
+}
+
+/* ============ Меню ============ */
+.nav {
+  background: var(--bg);
+}
+
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 66px;
+}
+
+.nav__logo {
+  font-family: var(--font-title);
+  font-size: 30px;
+  letter-spacing: 1px;
+  color: var(--orange);
+}
+
+.nav__links {
+  display: flex;
+  gap: clamp(20px, 4vw, 64px);
+}
+
+.nav__links a:hover {
+  color: var(--orange);
+}
+
+/* Тёмное меню (на главной, над большой картинкой) */
+.nav--dark {
+  background: linear-gradient(180deg, #2b2b2b, #1b1b1b);
+  color: var(--white);
+}
+
+/* ============ Сообщения ============ */
+.messages {
+  margin-top: 24px;
+}
+
+.message {
+  margin-bottom: 12px;
+  padding: 14px 20px;
+  border: 1px solid var(--orange);
+  border-radius: 12px;
+  background: var(--white);
+}
+
+.message--error {
+  border-color: #c0392b;
+}
+
+/* ============ Главная: большая картинка ============ */
+.hero {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  min-height: clamp(460px, 56vw, 780px);
+  padding: 40px 24px 48px;
+  background-color: #1b1b1b;
+  background-position: center;
+  background-size: cover;
+  text-align: center;
+  color: var(--white);
+}
+
+.hero__title {
+  margin: 0 0 12px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(28px, 4vw, 52px);
+  color: var(--orange);
+}
+
+.hero__text {
+  max-width: 640px;
+  margin: 0 auto;
+  font-size: clamp(16px, 1.8vw, 22px);
+}
+
+.hero .btn {
+  font-size: 22px;
+  padding: 16px 44px;
+  text-transform: uppercase;
+}
+
+/* ============ Главная: услуги ============ */
+.services {
+  padding: 80px 0 40px;
+}
+
+.services__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.service-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  border-radius: 12px;
+  background-color: #3a3a3a;
+  background-position: center;
+  background-size: cover;
+}
+
+.service-card__label {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: var(--orange);
+  color: var(--white);
+  font-family: var(--font-title);
+  font-size: 22px;
+}
+
+.services__more {
+  margin-top: 56px;
+  text-align: center;
+}
+
+/* ============ Главная: блок «Начни занятия» ============ */
+.start {
+  padding: 80px 0 40px;
+}
+
+.start__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.photo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.photo-grid__item {
+  min-height: 150px;
+  border-radius: 12px;
+  background-color: #d4d4d4;
+  background-position: center;
+  background-size: cover;
+}
+
+.photo-grid__item--square {
+  aspect-ratio: 1 / 0.96;
+}
+
+.photo-grid__item--wide {
+  grid-column: 1 / -1;
+  aspect-ratio: 4 / 1;
+}
+
+.start__cta {
+  margin-top: 48px;
+}
+
+/* ============ Поля формы с подчёркиванием ============ */
+.field {
+  display: block;
+  width: 100%;
+  margin-bottom: 20px;
+  padding: 18px 12px;
+  border: 0;
+  border-bottom: 1px solid var(--dark);
+  border-radius: 0;
+  background: transparent;
+  color: var(--dark);
+  font-family: var(--font-text);
+  font-size: 20px;
+}
+
+.field::placeholder {
+  color: #444;
+}
+
+.field:focus {
+  outline: none;
+  border-bottom-color: var(--orange);
+}
+
+select.field {
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='12' viewBox='0 0 20 12'%3E%3Cpath d='M2 2l8 8 8-8' fill='none' stroke='%23212121' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  cursor: pointer;
+}
+
+/* ============ Подвал ============ */
+.footer {
+  margin-top: 96px;
+  padding: 48px 0 32px;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr 1.4fr 1fr;
+  align-items: end;
+  gap: 24px;
+}
+
+.footer__logo {
+  font-family: var(--font-title);
+  font-size: 30px;
+  color: var(--orange);
+}
+
+.footer__title {
+  margin: 0 0 16px;
+  font-weight: 700;
+  font-size: 22px;
+  text-transform: uppercase;
+}
+
+.footer__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer__list li {
+  margin-bottom: 12px;
+}
+
+.footer__list a:hover {
+  color: var(--orange);
+}
+
+.footer__contacts {
+  text-align: right;
+}
+
+/* ============ Телефон и планшет ============ */
+@media (max-width: 900px) {
+  .nav__links {
+    display: none;
+  }
+
+  .services__grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .start__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+    align-items: start;
+  }
+
+  .footer__contacts {
+    text-align: left;
+  }
+}
+/* ============ Этап 4: общие мелочи ============ */
+.back-link {
+  display: inline-block;
+  margin: 24px 0 8px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.back-link:hover {
+  color: var(--orange);
+}
+
+.section-title--left {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.lead {
+  max-width: 760px;
+  margin: 0 0 24px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.underline {
+  text-decoration: underline;
+  text-decoration-color: var(--orange);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+/* ============ Страница «Услуги» ============ */
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 280px;
+  gap: 40px;
+  align-items: start;
+  margin: 24px 0 8px;
+}
+
+.highlight {
+  display: inline-block;
+  margin: 0 0 24px;
+  padding: 2px 10px;
+  background: var(--orange);
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(20px, 2.4vw, 30px);
+}
+
+.intro__text {
+  margin: 0;
+  max-width: 720px;
+  font-size: clamp(17px, 1.8vw, 24px);
+  line-height: 1.5;
+}
+
+.intro__photo {
+  aspect-ratio: 1 / 1.1;
+  border-radius: 12px;
+  background-color: #d4d4d4;
+  background-position: center;
+  background-size: cover;
+}
+
+.services--page {
+  padding-top: 64px;
+}
+
+.services__grid--list {
+  grid-template-columns: 1fr;
+  gap: 24px;
+}
+
+.service-card--wide {
+  height: clamp(160px, 19vw, 250px);
+}
+
+.service-card--wide .service-card__label {
+  padding: 8px 20px;
+  font-size: clamp(20px, 2.2vw, 30px);
+}
+
+.start__grid--reverse .photo-grid {
+  order: -1;
+}
+
+/* ============ Каталог упражнений ============ */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  margin-bottom: 16px;
+}
+
+.filters .field {
+  width: auto;
+  min-width: 190px;
+  flex: 1 1 190px;
+  margin-bottom: 0;
+  padding: 12px 12px;
+  font-size: 17px;
+}
+
+.filters__reset {
+  color: var(--muted);
+}
+
+.filters__reset:hover {
+  color: var(--orange);
+}
+
+.exercise-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 16px;
+}
+
+.exercise-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--white);
+  transition: transform 0.15s;
+}
+
+.exercise-card:hover {
+  transform: translateY(-3px);
+}
+
+.exercise-card__img {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #d9d9d9;
+}
+
+.exercise-card__body {
+  padding: 16px 18px 20px;
+}
+
+.exercise-card__title {
+  margin: 0 0 4px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.exercise-card__service {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 15px;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 4px 12px;
+  border: 1px solid #c9c9c9;
+  border-radius: 999px;
+  font-size: 14px;
+}
+
+.tag--accent {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--white);
+}
+
+/* ============ Страницы списка ============ */
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 40px;
+}
+
+.pagination__item {
+  min-width: 44px;
+  padding: 10px 14px;
+  border: 1px solid var(--dark);
+  border-radius: 999px;
+  text-align: center;
+}
+
+.pagination__item:hover {
+  border-color: var(--orange);
+  color: var(--orange);
+}
+
+.pagination__item--active {
+  border-color: var(--orange);
+  background: var(--orange);
+  color: var(--white);
+}
+
+.pagination__item--active:hover {
+  color: var(--white);
+}
+
+/* ============ Страница упражнения ============ */
+.detail {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  margin-top: 16px;
+}
+
+.detail__img {
+  display: block;
+  width: 100%;
+  max-height: 460px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: #d9d9d9;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: 180px 1fr;
+  gap: 10px 16px;
+  margin: 0 0 24px;
+}
+
+.facts dt {
+  color: var(--muted);
+}
+
+.facts dd {
+  margin: 0;
+  font-weight: 500;
+}
+
+@media (max-width: 900px) {
+  .intro,
+  .detail {
+    grid-template-columns: 1fr;
+  }
+
+  .exercise-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .exercise-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* ============ Этап 5: расписание ============ */
+.schedule__intro {
+  max-width: 1100px;
+  margin: -16px auto 40px;
+  text-align: center;
+}
+
+.schedule__year {
+  margin-bottom: 8px;
+  text-align: right;
+  font-family: var(--font-title);
+  font-size: 28px;
+  color: var(--orange);
+}
+
+.schedule-filters {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 75%;
+  margin-bottom: 24px;
+}
+
+.schedule-filters .field {
+  margin-bottom: 0;
+  padding: 12px 8px;
+  font-size: 18px;
+}
+
+.schedule__wrap {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.days {
+  display: grid;
+  flex: 1;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  align-items: start;
+}
+
+.day {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.slot {
+  padding: 12px 14px 16px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+}
+
+.slot--selected {
+  border-color: var(--orange);
+}
+
+.slot__date {
+  margin-bottom: 8px;
+  text-align: center;
+  font-size: 18px;
+}
+
+.slot__time {
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.slot__end {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 22px;
+  line-height: 1.1;
+}
+
+.slot__service,
+.slot__trainer {
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.slot__places {
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.arrow {
+  width: 32px;
+  flex: none;
+  text-align: center;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--dark);
+}
+
+.arrow:hover {
+  color: var(--orange);
+}
+
+.arrow--off {
+  visibility: hidden;
+}
+
+.btn--outline {
+  border: 2px solid var(--orange);
+  background: transparent;
+  color: var(--dark);
+}
+
+.btn--disabled,
+.btn--disabled:hover {
+  background: #bdbdbd;
+  filter: none;
+  cursor: not-allowed;
+}
+
+/* ============ Этап 5: страница «Расчитать стоимость» ============ */
+.cost__title {
+  margin: 56px 0 32px;
+}
+
+.notice {
+  margin-bottom: 40px;
+  padding: 16px 24px;
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+  background: var(--bg);
+  font-size: 20px;
+  line-height: 1.5;
+}
+
+.cost-line {
+  margin-bottom: 24px;
+}
+
+.cost-line__date {
+  margin-bottom: 12px;
+  font-size: 22px;
+}
+
+.cost-line__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 16px;
+  font-size: 22px;
+}
+
+.cost-line__qty {
+  text-align: center;
+}
+
+.cost-line__price {
+  text-align: right;
+  text-decoration: underline;
+}
+
+.link-button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-family: var(--font-text);
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--orange);
+}
+
+.cost-total {
+  margin-top: 32px;
+  text-align: right;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.cost-actions {
+  margin-top: 40px;
+  text-align: center;
+}
+
+.cost-empty {
+  margin: 48px 0;
+  text-align: center;
+  font-size: 22px;
+}
+
+@media (max-width: 900px) {
+  .schedule-filters {
+    grid-template-columns: 1fr;
+    max-width: 100%;
+  }
+
+  .days {
+    grid-template-columns: 1fr;
+  }
+
+  .cost-line__row {
+    grid-template-columns: 1fr 1fr;
+    font-size: 18px;
+  }
+}
+/* ============ Этап 6: вход и регистрация ============ */
+.auth__box {
+  max-width: 680px;
+  margin: 72px auto 0;
+  text-align: center;
+}
+
+.auth__title {
+  margin: 0 0 56px;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(30px, 4vw, 52px);
+}
+
+.auth__field {
+  margin-bottom: 24px;
+  text-align: left;
+}
+
+.auth-input {
+  display: block;
+  width: 100%;
+  padding: 20px;
+  border: 2px solid var(--orange);
+  border-radius: 14px;
+  background: transparent;
+  color: var(--dark);
+  font-family: var(--font-text);
+  font-size: 22px;
+}
+
+.auth-input::placeholder {
+  color: #aaa;
+}
+
+.auth-input:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(255, 165, 0, 0.25);
+}
+
+.auth__btn {
+  margin-top: 16px;
+  padding: 18px 56px;
+  color: var(--dark);
+  font-size: 22px;
+}
+
+.auth__link {
+  display: block;
+  margin-top: 28px;
+  color: var(--muted);
+  font-size: 20px;
+}
+
+.auth__link:hover {
+  color: var(--orange);
+}
+
+.form-error {
+  margin: 6px 4px 0;
+  color: #c0392b;
+  font-size: 15px;
+  text-align: left;
+}
+
+/* ============ Этап 6: профиль ============ */
+.profile__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.profile__name {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.profile__subtitle {
+  margin: 0 0 24px;
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: 28px;
+  color: var(--orange);
+}
+
+.booking {
+  margin-bottom: 24px;
+  padding: 20px 24px;
+  border: 2px solid var(--orange);
+  border-radius: 12px;
+}
+
+.booking__head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 16px;
+  font-weight: 500;
+}
+
+.booking__row {
+  display: grid;
+  grid-template-columns: 1.2fr 1.2fr 1fr auto;
+  gap: 16px;
+  padding: 8px 0;
+  border-top: 1px solid #d4d4d4;
+}
+
+.booking__price {
+  text-align: right;
+}
+
+.booking__total {
+  margin-top: 12px;
+  text-align: right;
+  font-weight: 700;
+}
+
+.status {
+  padding: 2px 14px;
+  border-radius: 999px;
+  background: var(--orange);
+  color: var(--white);
+  font-size: 15px;
+}
+
+.status--done {
+  background: #3d9a50;
+}
+
+.status--cancelled {
+  background: #9a9a9a;
+}
+
+@media (max-width: 900px) {
+  .booking__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* ============ Этап 7: шапка сотрудника ============ */
+.topbar__user {
+  display: flex;
+  gap: 24px;
+}
+/* ============ Этап 8: статус у строки записи и фильтр сложности ============ */
+@media (min-width: 901px) {
+  .booking__row {
+    grid-template-columns: 1.2fr 1.2fr 1fr auto auto;
+    align-items: center;
+  }
+
+  .schedule-filters {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    max-width: 100%;
+  }
+}

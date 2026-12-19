@@ -1,0 +1,17 @@
+{% load static %}
+<a class="exercise-card" href="{{ exercise.get_absolute_url }}">
+  {% if exercise.image %}
+    <img class="exercise-card__img" src="{{ exercise.image.url }}" alt="{{ exercise.name }}">
+  {% else %}
+    <img class="exercise-card__img" src="{% static 'img/no-image.svg' %}" alt="Нет фото">
+  {% endif %}
+  <div class="exercise-card__body">
+    <h3 class="exercise-card__title">{{ exercise.name }}</h3>
+    <p class="exercise-card__service">{{ exercise.service.name }}</p>
+    <div class="tags">
+      <span class="tag">{{ exercise.get_muscle_group_display }}</span>
+      <span class="tag">{{ exercise.get_difficulty_display }}</span>
+      <span class="tag tag--accent">{{ exercise.duration_min }} мин</span>
+    </div>
+  </div>
+</a>

@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Услуги — {{ block.super }}{% endblock %}
+
+{% block content %}
+
+  <div class="container">
+    <a class="back-link" href="{% url 'catalog:home' %}">Вернуться на главную страницу</a>
+
+    <section class="intro">
+      <div>
+        <h1 class="highlight">Открой свой потенциал. Дай волю энергии!</h1>
+        <p class="intro__text">
+          В «Импульсе» мы даем тебе <span class="underline">мощный толчок</span> к совершенству.<br>
+          Современное оборудование, передовые программы и команда профессионалов – все для <span class="underline">твоих целей</span>.<br>
+          Выбирай направление, тренируйся с удовольствием и чувствуй, как меняешься с каждым шагом.<br>
+          <span class="underline">Твой Импульс уже здесь!</span>
+        </p>
+      </div>
+      <div class="intro__photo" style="background-image: url('{% static 'img/form-3.jpg' %}');"></div>
+    </section>
+  </div>
+
+  <section class="services services--page">
+    <div class="container">
+      <h2 class="section-title">Наши услуги</h2>
+
+      <div class="services__grid services__grid--list">
+        {% for service in services %}
+          <a class="service-card service-card--wide" href="{{ service.get_absolute_url }}"
+             {% if service.image %}style="background-image: url('{{ service.image.url }}');"{% endif %}>
+            <span class="service-card__label">{{ service.name }}</span>
+          </a>
+        {% empty %}
+          <p>Услуги пока не добавлены.</p>
+        {% endfor %}
+      </div>
+
+      <div class="services__more">
+        <a class="btn btn--small" href="{% url 'catalog:exercise_list' %}">Все упражнения</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "catalog/_consult_block.html" with title="Не знаешь, с чего тебе начать?" reverse=True %}
+
+{% endblock %}

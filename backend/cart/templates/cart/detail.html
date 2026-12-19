@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+
+{% block title %}Стоимость — {{ block.super }}{% endblock %}
+
+{% block content %}
+
+  <div class="container">
+    <h1 class="section-title cost__title">Энергия. Процесс. Результат</h1>
+
+    <div class="notice">
+      Перед вами представлены выбранные услуги, их количество и стоимость. Для отмены или при необходимости перенести посещение просьба обращаться по телефону +7 (777) 777-77-77. Оплата услуг осуществляется в клубе перед посещением. После нажатия кнопки «Начать тренироваться!» мы увидим вашу запись и будем ждать у нас с нетерпением!<br>
+      Если у вас остались вопросы - заполните форму ниже.
+    </div>
+
+    {% for session in sessions %}
+      <div class="cost-line">
+        <div class="cost-line__date">
+          {{ session.starts_at|date:"d.m.y H:i" }} - {{ session.ends_at|date:"H:i" }}
+        </div>
+        <div class="cost-line__row">
+          <span>{{ session.service.name }}</span>
+          <span class="cost-line__qty">1 посещение</span>
+          <span class="cost-line__price">{{ session.price|floatformat:"-2g" }} руб.</span>
+          <form method="post" action="{% url 'cart:remove' session.pk %}">
+            {% csrf_token %}
+            <button class="link-button" type="submit">Убрать</button>
+          </form>
+        </div>
+      </div>
+    {% empty %}
+      <p class="cost-empty">
+        Вы пока ничего не выбрали. <a class="underline" href="{% url 'schedule:list' %}">Перейти к расписанию</a>
+      </p>
+    {% endfor %}
+
+        {% if sessions %}
+      <div class="cost-total">Итого: {{ total|floatformat:"-2g" }} руб.</div>
+      <div class="cost-actions">
+        {% if user.is_authenticated %}
+          <form method="post" action="{% url 'orders:checkout' %}">
+            {% csrf_token %}
+            <button class="btn" type="submit">Начать тренироваться!</button>
+          </form>
+        {% else %}
+          <a class="btn" href="{% url 'accounts:login' %}?next={% url 'cart:detail' %}">Войти и начать тренироваться</a>
+          <p class="muted">
+            Нет личного кабинета?
+            <a class="underline" href="{% url 'accounts:register' %}">Зарегистрируйтесь</a>.
+            Выбранные занятия сохранятся.
+          </p>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  {% include "catalog/_consult_block.html" with title="Хочу проконсультироваться!" %}
+
+{% endblock %}

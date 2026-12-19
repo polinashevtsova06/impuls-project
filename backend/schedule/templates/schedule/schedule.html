@@ -1,0 +1,97 @@
+{% extends "base.html" %}
+
+{% block title %}Расписание — {{ block.super }}{% endblock %}
+
+{% block content %}
+
+  <div class="container">
+    <a class="back-link" href="{% url 'catalog:home' %}">Вернуться на главную страницу</a>
+
+    <h1 class="section-title">Расписание</h1>
+    <p class="schedule__intro">
+      На этой странице можно ознакомиться только с расписанием групповых тренировок в тренажерном зале и бассейне.
+      Для ознакомления с актуальной информацией по индивидуальным - заполните форму ниже.
+    </p>
+
+    {% if year %}<div class="schedule__year">{{ year }}</div>{% endif %}
+
+    <form class="schedule-filters" method="get">
+      <select class="field" name="service" onchange="this.form.submit()">
+        <option value="">Все услуги</option>
+        {% for service in services %}
+          <option value="{{ service.slug }}" {% if service.slug == service_slug %}selected{% endif %}>{{ service.name }}</option>
+        {% endfor %}
+      </select>
+
+      <select class="field" name="month" onchange="this.form.submit()">
+        {% for item in months %}
+          <option value="{{ item.value }}" {% if item.value == month %}selected{% endif %}>{{ item.label }}</option>
+        {% endfor %}
+      </select>
+
+      <select class="field" name="trainer" onchange="this.form.submit()">
+        <option value="">Все тренеры</option>
+        {% for trainer in trainers %}
+          <option value="{{ trainer.pk }}" {% if trainer.pk|stringformat:"s" == trainer_id %}selected{% endif %}>{{ trainer.name }}</option>
+        {% endfor %}
+      </select>
+
+      <noscript><button class="btn btn--small" type="submit">Показать</button></noscript>
+    </form>
+
+    <div class="schedule__wrap">
+      {% if page.has_previous %}
+        <a class="arrow" href="{% querystring page=page.previous_page_number %}" aria-label="Назад">‹</a>
+      {% else %}
+        <span class="arrow arrow--off"></span>
+      {% endif %}
+
+      <div class="days">
+        {% for day in page %}
+          <div class="day">
+            {% for session in day.sessions %}
+              <div class="slot {% if session.pk in in_cart %}slot--selected{% endif %}">
+                <div class="slot__date">
+                  <strong>{{ session.starts_at|date:"D"|lower }}</strong>
+                  {{ session.starts_at|date:"j N"|lower }}
+                </div>
+                <div class="slot__time">{{ session.starts_at|date:"H:i" }}</div>
+                <div class="slot__end">{{ session.ends_at|date:"H:i" }}</div>
+                <div class="slot__service">{{ session.service.name }}</div>
+                <div class="slot__trainer">{{ session.trainer.name }}</div>
+                <div class="slot__places">Свободно мест: {{ session.places_left }}</div>
+
+                {% if session.pk in in_cart %}
+                  <form method="post" action="{% url 'cart:remove' session.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="btn btn--wide btn--outline" type="submit">Выбрано — убрать</button>
+                  </form>
+                {% elif session.places_left > 0 %}
+                  <form method="post" action="{% url 'cart:add' session.pk %}">
+                    {% csrf_token %}
+                    <input type="hidden" name="next" value="{{ request.get_full_path }}">
+                    <button class="btn btn--wide" type="submit">Записаться</button>
+                  </form>
+                {% else %}
+                  <button class="btn btn--wide btn--disabled" type="button" disabled>Мест нет</button>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% empty %}
+          <p>Подходящих занятий не найдено. Попробуйте изменить фильтры.</p>
+        {% endfor %}
+      </div>
+
+      {% if page.has_next %}
+        <a class="arrow" href="{% querystring page=page.next_page_number %}" aria-label="Дальше">›</a>
+      {% else %}
+        <span class="arrow arrow--off"></span>
+      {% endif %}
+    </div>
+  </div>
+
+  {% include "catalog/_consult_block.html" with title="Хочу заниматься индивидуально!" reverse=True %}
+
+{% endblock %}

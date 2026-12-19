@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Запись №{{ booking.pk }} — {{ block.super }}{% endblock %}
+
+{% block content %}
+  <div class="container profile">
+    <a class="back-link" href="{% url 'accounts:profile' %}">Вернуться в профиль</a>
+
+    <h1 class="section-title section-title--left">Запись №{{ booking.pk }}</h1>
+
+    <div class="booking">
+      <div class="booking__head">
+        <span>Создана {{ booking.created_at|date:"d.m.Y H:i" }}</span>
+        <span class="status status--{{ booking.status }}">{{ booking.get_status_display }}</span>
+      </div>
+
+      {% for item in booking.items.all %}
+        <div class="booking__row">
+          <span>{{ item.session.starts_at|date:"d.m.y H:i" }} - {{ item.session.ends_at|date:"H:i" }}</span>
+          <span>{{ item.session.service.name }}</span>
+          <span class="muted">{{ item.session.trainer.name }}</span>
+          <span class="status status--{{ item.status }}">{{ item.get_status_display }}</span>
+          <span class="booking__price">{{ item.price|floatformat:"-2g" }} руб.</span>
+        </div>
+      {% endfor %}
+
+      <div class="booking__total">Итого: {{ booking.total|floatformat:"-2g" }} руб.</div>
+    </div>
+
+    {% if booking.can_cancel %}
+      <form method="post" action="{% url 'orders:cancel' booking.pk %}"
+            onsubmit="return confirm('Отменить запись?');">
+        {% csrf_token %}
+        <button class="btn btn--outline" type="submit">Отменить запись</button>
+      </form>
+    {% else %}
+      <p class="muted">Отмена или перенос посещения: +7 (777) 777-77-77.</p>
+    {% endif %}
+  </div>
+{% endblock %}

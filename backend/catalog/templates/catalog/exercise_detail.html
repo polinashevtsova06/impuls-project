@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ exercise.name }} — {{ block.super }}{% endblock %}
+
+{% block content %}
+  <div class="container">
+    <a class="back-link" href="{{ exercise.service.get_absolute_url }}">Вернуться к упражнениям: {{ exercise.service.name }}</a>
+
+    <div class="detail">
+      <div>
+        {% if exercise.image %}
+          <img class="detail__img" src="{{ exercise.image.url }}" alt="{{ exercise.name }}">
+        {% else %}
+          <img class="detail__img" src="{% static 'img/no-image.svg' %}" alt="Нет фото">
+        {% endif %}
+      </div>
+
+      <div>
+        <h1 class="section-title section-title--left">{{ exercise.name }}</h1>
+
+        <dl class="facts">
+          <dt>Услуга</dt>
+          <dd>{{ exercise.service.name }}</dd>
+          <dt>Группа мышц</dt>
+          <dd>{{ exercise.get_muscle_group_display }}</dd>
+          <dt>Сложность</dt>
+          <dd>{{ exercise.get_difficulty_display }}</dd>
+          <dt>Длительность</dt>
+          <dd>{{ exercise.duration_min }} мин</dd>
+        </dl>
+
+        <p>{{ exercise.description|linebreaksbr|default:"Описание появится позже." }}</p>
+      </div>
+    </div>
+  </div>
+{% endblock %}

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Импульс: энергия, процесс, результат{% endblock %}
+
+{% block nav_class %}nav--dark{% endblock %}
+
+{% block content %}
+
+  <section class="hero" style="background-image: linear-gradient(rgba(0, 0, 0, 0.45), rgba(0, 0, 0, 0.15) 50%, rgba(0, 0, 0, 0.4)), url('{% static 'img/hero.jpg' %}');">
+    <div>
+      <h1 class="hero__title">Энергия. Процесс. Результат</h1>
+      <p class="hero__text">Преобразите свое тело и дух с индивидуальными программами и поддержкой экспертов на каждом шагу.</p>
+    </div>
+    <a class="btn" href="{% url 'schedule:list' %}">Начать тренироваться!</a>
+  </section>
+
+  <section class="services">
+    <div class="container">
+      <h2 class="section-title">Наши услуги</h2>
+
+      <div class="services__grid">
+        {% for service in services %}
+          <a class="service-card" href="{{ service.get_absolute_url }}"
+             {% if service.image %}style="background-image: url('{{ service.image.url }}');"{% endif %}>
+            <span class="service-card__label">{{ service.name }}</span>
+          </a>
+        {% empty %}
+          <p>Услуги пока не добавлены.</p>
+        {% endfor %}
+      </div>
+
+      <div class="services__more">
+        <a class="btn btn--small" href="{% url 'catalog:service_list' %}">Услуги</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "catalog/_consult_block.html" with title="Начни занятия спортом прямо сейчас!" %}
+
+{% endblock %}

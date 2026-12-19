@@ -1,0 +1,37 @@
+{% load static %}
+<section class="start">
+  <div class="container">
+    <h2 class="section-title">{{ title }}</h2>
+
+    <form method="post" action="{% url 'catalog:consult' %}">
+      {% csrf_token %}
+      <input type="hidden" name="next" value="{{ request.get_full_path }}">
+
+      <div class="start__grid {% if reverse %}start__grid--reverse{% endif %}">
+        <div>
+          <input class="field" type="text" name="last_name" maxlength="100" placeholder="Фамилия" required>
+          <input class="field" type="text" name="first_name" maxlength="100" placeholder="Имя" required>
+          <input class="field" type="text" name="telegram" maxlength="33" placeholder="Ник в телеграме (@)" required>
+          <select class="field" name="service">
+            {% for service in services %}
+              <option value="{{ service.pk }}">{{ service.name }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="photo-grid">
+          <div class="photo-grid__item photo-grid__item--square"
+               style="background-image: url('{% static 'img/form-1.jpg' %}');"></div>
+          <div class="photo-grid__item photo-grid__item--square"
+               style="background-image: url('{% static 'img/form-2.jpg' %}');"></div>
+          <div class="photo-grid__item photo-grid__item--wide"
+               style="background-image: url('{% static 'img/form-3.jpg' %}');"></div>
+        </div>
+      </div>
+
+      <div class="start__cta">
+        <button class="btn btn--wide" type="submit">Связаться с нами для консультации</button>
+      </div>
+    </form>
+  </div>
+</section>

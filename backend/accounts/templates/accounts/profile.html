@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Профиль — {{ block.super }}{% endblock %}
+
+{% block content %}
+  <div class="container profile">
+    <h1 class="section-title">Профиль</h1>
+
+    <div class="profile__head">
+      <p class="profile__name">{{ user.get_full_name|default:user.username }}</p>
+      <form method="post" action="{% url 'accounts:logout' %}">
+        {% csrf_token %}
+        <button class="btn btn--small btn--outline" type="submit">Выйти</button>
+      </form>
+    </div>
+
+    <h2 class="profile__subtitle">Мои записи</h2>
+
+    {% for booking in bookings %}
+      <div class="booking">
+        <div class="booking__head">
+            <span>
+              <a class="underline" href="{{ booking.get_absolute_url }}">Запись №{{ booking.pk }}</a>
+              от {{ booking.created_at|date:"d.m.Y H:i" }}
+            </span>
+          <span class="status status--{{ booking.status }}">{{ booking.get_status_display }}</span>
+        </div>
+
+        {% for item in booking.items.all %}
+          <div class="booking__row">
+            <span>{{ item.session.starts_at|date:"d.m.y H:i" }} - {{ item.session.ends_at|date:"H:i" }}</span>
+            <span>{{ item.session.service.name }}</span>
+            <span class="muted">{{ item.session.trainer.name }}</span>
+            <span class="status status--{{ item.status }}">{{ item.get_status_display }}</span>
+            <span class="booking__price">{{ item.price|floatformat:"-2g" }} руб.</span>
+          </div>
+        {% endfor %}
+
+        <div class="booking__total">Итого: {{ booking.total|floatformat:"-2g" }} руб.</div>
+      </div>
+    {% empty %}
+      <p>
+        Записей пока нет.
+        <a class="underline" href="{% url 'schedule:list' %}">Выбрать занятие</a>
+      </p>
+    {% endfor %}
+
+    <p class="muted">Для отмены или переноса посещения звоните: +7 (777) 777-77-77.</p>
+  </div>
+{% endblock %}

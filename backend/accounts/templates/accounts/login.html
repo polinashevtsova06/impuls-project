@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет — {{ block.super }}{% endblock %}
+
+{% block topbar_user %}<span></span>{% endblock %}
+{% block nav %}{% endblock %}
+{% block footer %}{% endblock %}
+
+{% block content %}
+  <div class="container auth">
+    <a class="back-link" href="{% url 'catalog:home' %}">Вернуться на главную страницу</a>
+
+    <div class="auth__box">
+      <h1 class="auth__title">Личный кабинет</h1>
+
+      <form method="post">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+
+        {% for error in form.non_field_errors %}
+          <p class="form-error">{{ error }}</p>
+        {% endfor %}
+
+        <div class="auth__field">
+          {{ form.username }}
+          {% for error in form.username.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+        <div class="auth__field">
+          {{ form.password }}
+          {% for error in form.password.errors %}<p class="form-error">{{ error }}</p>{% endfor %}
+        </div>
+
+        <button class="btn auth__btn" type="submit">Начать тренировки!</button>
+      </form>
+
+      <a class="auth__link" href="{% url 'accounts:register' %}">Нет личного кабинета</a>
+    </div>
+  </div>
+{% endblock %}
